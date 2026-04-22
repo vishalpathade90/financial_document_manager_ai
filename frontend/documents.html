@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents - Financial Document Manager</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <span>FinDoc<span class="highlight">Manager</span></span>
+            </div>
+            <nav class="nav-menu">
+                <a href="dashboard.html" class="nav-item"><i class="fas fa-chart-line"></i><span>Dashboard</span></a>
+                <a href="upload.html" class="nav-item"><i class="fas fa-cloud-upload-alt"></i><span>Upload</span></a>
+                <a href="documents.html" class="nav-item active"><i class="fas fa-folder-open"></i><span>Documents</span></a>
+                <a href="search.html" class="nav-item"><i class="fas fa-search"></i><span>AI Search</span></a>
+            </nav>
+            <div class="user-info">
+                <div class="avatar"><i class="fas fa-user-circle"></i></div>
+                <div class="user-details">
+                    <span id="userName">User</span>
+                    <button id="logoutBtn" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h1><i class="fas fa-folder-open"></i> All Documents</h1>
+                <div class="header-actions">
+                    <button id="exportBtn" class="btn-secondary"><i class="fas fa-download"></i> Export</button>
+                    <button id="deleteSelectedBtn" class="btn-danger" style="display: none;">
+                        <i class="fas fa-trash"></i> Delete Selected
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-bar">
+                <input type="text" id="searchDoc" placeholder="Search documents..." class="filter-input">
+                <select id="filterDocType" class="filter-select">
+                    <option value="">All Types</option>
+                    <option value="invoice">Invoices</option>
+                    <option value="report">Reports</option>
+                    <option value="contract">Contracts</option>
+                </select>
+                <select id="filterCompanySelect" class="filter-select">
+                    <option value="">All Companies</option>
+                </select>
+                <button id="clearFilters" class="btn-text">Clear Filters</button>
+            </div>
+
+            <!-- Documents Table -->
+            <div class="data-table-container">
+                <table class="data-table" id="documentsTable">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAll"></th>
+                            <th>Title</th>
+                            <th>Company</th>
+                            <th>Type</th>
+                            <th>Uploaded</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="documentsList"></tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination">
+                <button id="prevPage" disabled><i class="fas fa-chevron-left"></i></button>
+                <span id="pageInfo">Page 1 of 1</span>
+                <button id="nextPage" disabled><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content small">
+            <div class="modal-header">
+                <h2>Confirm Delete</h2>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to delete this document?</p>
+                <div class="modal-actions">
+                    <button id="confirmDelete" class="btn-danger">Delete</button>
+                    <button id="cancelDelete" class="btn-secondary">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="documents.js"></script>
+</body>
+</html>
